@@ -20,7 +20,7 @@ Directive style (`{title: Song title}`) also works in ChordPro apps.
 
 ## Download all songs
 
-Open **Releases** and download `worship-songs.zip`. It is rebuilt each time a song is added or changed.
+Open **Releases** and download the `worship-mm-dd-yyyy.zip` file (the date of the last change). It is rebuilt each time a song is added or changed.
 
 ## Add a song
 

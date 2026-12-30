@@ -25,11 +25,15 @@ jobs:
           shopt -s nullglob
           songs=(*.cho)
           if [ ${#songs[@]} -eq 0 ]; then echo "No songs yet."; exit 0; fi
-          zip -q worship-songs.zip -- "${songs[@]}"
+          name="worship-$(TZ=America/New_York date +%m-%d-%Y).zip"
+          zip -q "$name" -- "${songs[@]}"
           notes="${#songs[@]} songs. Built from ${GITHUB_SHA::7}."
           if gh release view songs >/dev/null 2>&1; then
-            gh release upload songs worship-songs.zip --clobber
+            gh release upload songs "$name" --clobber
+            gh release view songs --json assets --jq '.assets[].name' | while read -r old; do
+              if [ "$old" != "$name" ]; then gh release delete-asset songs "$old" --yes; fi
+            done
             gh release edit songs --notes "$notes" --latest
           else
-            gh release create songs worship-songs.zip --title "All songs" --notes "$notes" --latest
+            gh release create songs "$name" --title "All songs" --notes "$notes" --latest
           fi
