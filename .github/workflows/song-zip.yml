@@ -1,0 +1,35 @@
+name: Song zip
+
+on:
+  push:
+    branches: [main]
+    paths: ['*.cho', '.github/workflows/song-zip.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: song-zip
+  cancel-in-progress: true
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and publish the zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          songs=(*.cho)
+          if [ ${#songs[@]} -eq 0 ]; then echo "No songs yet."; exit 0; fi
+          zip -q worship-songs.zip -- "${songs[@]}"
+          notes="${#songs[@]} songs. Built from ${GITHUB_SHA::7}."
+          if gh release view songs >/dev/null 2>&1; then
+            gh release upload songs worship-songs.zip --clobber
+            gh release edit songs --notes "$notes" --latest
+          else
+            gh release create songs worship-songs.zip --title "All songs" --notes "$notes" --latest
+          fi
