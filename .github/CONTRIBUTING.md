@@ -58,6 +58,14 @@ Do not add `Copyright:` lines. Write the header as plain lines, not as `{title: 
 - Use letter chords (`[D/F#]`, `[Em7]`, `[Gsus]`), not numbers (`[4]`, `[IV]`).
 - A line with only chords is fine: `[G] [C] [D]`.
 
+## Checks
+
+Each pull request runs a check on the `.cho` files it adds or changes. It fails if a song has no title or key, a chord that cannot be read, an unpaired bracket, no content, or is not a `.cho` file in the top folder. To check a file before you push:
+
+```bash
+python3 .github/check_songs.py "Title - Artist.cho"
+```
+
 ## Accuracy
 
 - Copy lyrics and chords from your source exactly. Do not fill gaps from memory or guess.
