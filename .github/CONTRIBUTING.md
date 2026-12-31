@@ -69,8 +69,11 @@ Only add a song if you have the right to share it: your own song, a public domai
 
 ## Send your change
 
-1. Fork the repository and make a branch.
-2. Add or edit the `.cho` files.
-3. Open a pull request that says which songs changed and where they came from.
+All changes to `main` come through a pull request. A branch rule blocks direct pushes, force pushes and deletion of `main`. Only the repository owner can update it or merge a pull request.
 
-After the change is merged into `main`, the zip on the Releases page is rebuilt automatically.
+1. Fork the repository, or make a branch if you have write access.
+2. Add or edit the `.cho` files.
+3. Push your branch and open a pull request that says which songs changed and where they came from.
+4. Wait for the owner to review and merge it.
+
+After the merge, the zip on the Releases page is rebuilt automatically.
