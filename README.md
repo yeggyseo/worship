@@ -24,6 +24,6 @@ Open **Releases** and download the `worship-mm-dd-yyyy.zip` file (the date of th
 
 ## Add a song
 
-Add a `.cho` file to the root of this repository and push it to `main`.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Lyrics and music belong to their respective owners.
